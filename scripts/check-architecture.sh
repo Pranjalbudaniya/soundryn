@@ -34,7 +34,7 @@ if [ -n "$VIOLATIONS" ]; then
 fi
 
 # Rule 3: :core:design and any feature/* module: no project(":core:data") and no source import of com.soundryn.music.core.data
-for dir in core/design feature/*; do
+for dir in core/design core/player feature/*; do
     if [ -d "$dir" ]; then
         if [ -f "$dir/build.gradle.kts" ] && grep -q 'project(":core:data")' "$dir/build.gradle.kts"; then
             echo "ARCH VIOLATION: $dir must not depend on :core:data" >&2
