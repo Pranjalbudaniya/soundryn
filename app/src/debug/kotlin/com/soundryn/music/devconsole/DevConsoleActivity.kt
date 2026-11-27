@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.soundryn.music.core.domain.LibraryRepository
+import com.soundryn.music.core.domain.PlayerController
 import com.soundryn.music.core.domain.PlaylistRepository
 import com.soundryn.music.core.domain.SettingsRepository
 import com.soundryn.music.core.domain.SourceRepository
@@ -35,6 +36,7 @@ class DevConsoleActivity : ComponentActivity() {
     @Inject lateinit var playlists: PlaylistRepository
     @Inject lateinit var sources: SourceRepository
     @Inject lateinit var settings: SettingsRepository
+    @Inject lateinit var player: PlayerController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,6 +55,7 @@ class DevConsoleActivity : ComponentActivity() {
             designPanel(),
             motionPanel(settings),
             hapticsBlurPanel(settings),
+            playbackPanel(player),
         )
         setContent {
             MaterialTheme {
